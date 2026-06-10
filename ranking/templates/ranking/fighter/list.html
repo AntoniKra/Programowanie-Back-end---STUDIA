@@ -1,0 +1,11 @@
+{% extends "ranking/base.html" %} {% block content %}
+<h2>Aktualny Ranking P4P</h2>
+<ul>
+  {% for fighter in fighters %}
+  <li>
+    #{{ fighter.p4p_rank }} - {{ fighter.first_name }} "{{ fighter.nickname }}"
+    {{ fighter.last_name }}
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

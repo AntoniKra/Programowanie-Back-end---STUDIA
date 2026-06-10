@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Champion Ranking{% endblock %}</title>
+  </head>
+  <body>
+    <header>{% include "ranking/includes/nav.html" %}</header>
+
+    <main id="content">{% block content %} {% endblock %}</main>
+
+    <footer>{% include "ranking/includes/footer.html" %}</footer>
+  </body>
+</html>
