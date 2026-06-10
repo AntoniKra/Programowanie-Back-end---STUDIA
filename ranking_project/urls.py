@@ -20,5 +20,5 @@ from django.urls import path, include
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('ranking/', include('ranking.urls', namespace='ranking')),
-    path('api/', include('api.urls', namespace='api')), # Podpięcie modułu API
+    path('api/', include(('api.urls', 'api'), namespace='api')), 
 ]

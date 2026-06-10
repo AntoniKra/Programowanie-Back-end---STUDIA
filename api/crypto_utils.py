@@ -1,36 +1,33 @@
-import uuid
-from django.db import models
-from django.contrib.auth.models import User
+import os
+from cryptography.hazmat.primitives.asymmetric import ec
+from cryptography.hazmat.primitives import serialization
 
-class Gym(models.Model):
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    name = models.CharField(max_length=100)
-    address = models.CharField(max_length=200)
-    is_active = models.BooleanField(default=True)
-    member_count = models.PositiveIntegerField()
-    added_by = models.ForeignKey(User, on_delete=models.CASCADE, related_name='gyms')
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PRIVATE_KEY_PATH = os.path.join(BASE_DIR, 'private_key.pem')
+PUBLIC_KEY_PATH = os.path.join(BASE_DIR, 'public_key.pem')
 
-    def __str__(self):
-        return self.name
+def get_jwt_keys():
+    if not os.path.exists(PRIVATE_KEY_PATH) or not os.path.exists(PUBLIC_KEY_PATH):
+        private_key = ec.generate_private_key(ec.SECP521R1())
+        public_key = private_key.public_key()
 
-class Coach(models.Model):
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    first_name = models.CharField(max_length=50)
-    last_name = models.CharField(max_length=50)
-    bio = models.TextField()
-    gym = models.OneToOneField(Gym, on_delete=models.CASCADE, related_name='coach')
-    added_by = models.ForeignKey(User, on_delete=models.CASCADE, related_name='coaches')
+        with open(PRIVATE_KEY_PATH, 'wb') as f:
+            f.write(private_key.private_bytes(
+                encoding=serialization.Encoding.PEM,
+                format=serialization.PrivateFormat.PKCS8,
+                encryption_algorithm=serialization.NoEncryption()
+            ))
 
-    def __str__(self):
-        return f"{self.first_name} {self.last_name}"
+        with open(PUBLIC_KEY_PATH, 'wb') as f:
+            f.write(public_key.public_bytes(
+                encoding=serialization.Encoding.PEM,
+                format=serialization.PublicFormat.SubjectPublicKeyInfo
+            ))
 
-class Sponsor(models.Model):
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    company_name = models.CharField(max_length=100)
-    budget = models.PositiveIntegerField()
-    contract_deadline = models.DateTimeField()
-    gyms = models.ManyToManyField(Gym, related_name='sponsors')
-    added_by = models.ForeignKey(User, on_delete=models.CASCADE, related_name='sponsors_added')
+    with open(PRIVATE_KEY_PATH, 'r') as f:
+        private_pem = f.read()
+        
+    with open(PUBLIC_KEY_PATH, 'r') as f:
+        public_pem = f.read()
 
-    def __str__(self):
-        return self.company_name
+    return private_pem, public_pem
