@@ -1,0 +1,11 @@
+{% extends "ranking/base.html" %} {% block content %}
+<h2>Nadchodzące i minione gale</h2>
+<ul>
+  {% for event in events %}
+  <li>
+    <strong>{{ event.name }}</strong> ({{ event.date }}) - {{ event.city }}, {{
+    event.arena }} | Organizator: {{ event.organization.name }}
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

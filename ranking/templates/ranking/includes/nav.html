@@ -1,6 +1,8 @@
 <nav>
   <h1>Champion Ranking</h1>
   <ul>
-    <li><a href="#">Strona Główna</a></li>
+    <li><a href="{% url 'ranking:fighter_list' %}">Ranking P4P</a></li>
+    <li><a href="{% url 'ranking:organization_list' %}">Organizacje</a></li>
+    <li><a href="{% url 'ranking:event_list' %}">Wydarzenia</a></li>
   </ul>
 </nav>

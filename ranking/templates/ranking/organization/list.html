@@ -1,0 +1,15 @@
+{% extends "ranking/base.html" %} {% block content %}
+<h2>Organizacje MMA</h2>
+
+{% if organizations %}
+<ul>
+  {% for org in organizations %}
+  <li>
+    <strong>{{ org.name }}</strong> ({{ org.country }}) - Założona: {{
+    org.founded_year }}, Prezydent: {{ org.president }}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>Brak organizacji w bazie danych.</p>
+{% endif %} {% endblock %}
