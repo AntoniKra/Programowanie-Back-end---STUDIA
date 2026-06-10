@@ -1,0 +1,123 @@
+# ---------------------------------------------------------
+# PYTHON
+# ---------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Kompilowane pliki C
+*.so
+
+# Pliki logów
+*.log
+
+# Pliki tymczasowe
+*.pot
+*.pyc
+
+# ---------------------------------------------------------
+# ŚRODOWISKO WIRTUALNE
+# ---------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+my_env/ # dopisane ręcznie
+MY_ENV/ # dopisane ręcznie
+
+# ---------------------------------------------------------
+# KONFIGURACJE LOKALNE / SECRETS
+# ---------------------------------------------------------
+.env
+.env.*
+*.env
+*.secret
+secrets.json
+
+# Klucze kryptograficzne (np. ES512)
+*.pem
+*.key
+*.crt
+*.der
+*.pfx
+*.p12
+
+# ---------------------------------------------------------
+# DJANGO
+# ---------------------------------------------------------
+db.sqlite3
+db.sqlite3-journal
+
+# Pliki statyczne generowane
+staticfiles/
+static/
+
+# Pliki mediów (lokalne)
+media/
+
+# Cache Django
+django_cache/
+*.cache
+
+# ---------------------------------------------------------
+# DJANGO MIGRATIONS (opcjonalnie)
+# UWAGA: NIE ignoruj migracji w projektach zespołowych!
+# Jeśli to projekt studencki jednoosobowy, możesz odkomentować:
+# */migrations/
+# !*/migrations/__init__.py
+
+# ---------------------------------------------------------
+# PYCHARM / JETBRAINS
+# ---------------------------------------------------------
+.idea/
+*.iml
+
+# ---------------------------------------------------------
+# VS CODE
+# ---------------------------------------------------------
+.vscode/
+
+# ---------------------------------------------------------
+# SYSTEM OPERACYJNY
+# ---------------------------------------------------------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~
+
+# ---------------------------------------------------------
+# DOCKER / DOCKER COMPOSE
+# ---------------------------------------------------------
+# Jeśli używasz Dockera:
+# docker-compose.override.yml
+# docker-data/
+# docker-volumes/
+
+# ---------------------------------------------------------
+# TESTY
+# ---------------------------------------------------------
+.coverage
+htmlcov/
+.tox/
+pytest_cache/
+.pytest_cache/
+nosetests.xml
+coverage.xml
+
+# ---------------------------------------------------------
+# NARZĘDZIA / BUILD
+# ---------------------------------------------------------
+dist/
+build/
+*.egg-info/
+.eggs/
+
+Status przesłanego zadania
